@@ -7,8 +7,19 @@
     "start": "node --env-file-if-exists=.env server.js",
     "dev": "node --watch --env-file-if-exists=.env server.js",
     "test": "node --test tests/unit.test.js",
-    "test:integration": "node --env-file-if-exists=.env --test tests/api.test.js"
+    "test:integration": "node --env-file-if-exists=.env --test tests/api.test.js",
+    "lint": "eslint ."
   },
-  "engines": { "node": ">=22.16.0" },
-  "dependencies": { "express": "^5.1.0", "pg": "^8.16.0" }
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  }
 }
