@@ -1,51 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import Login from './Login'
+import Boards from './Boards'
+import Board from './Board'
+import { api, getToken, clearToken } from './api'
+import type { User, BoardInfo } from './types'
 import './App.css'
 
-function App() {
-  const [boards, setBoards] = useState<string[]>([])
-  const [selectedBoard, setSelectedBoard] = useState<number | null>(null)
-
-  function createBoard() {
-    setBoards([...boards, `Доска ${boards.length + 1}`])
-    setSelectedBoard(boards.length)
+export default function App() {
+  const [user, setUser] = useState<User | null>(null)
+  const [board, setBoard] = useState<BoardInfo | null>(null)
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    let active = true
+    if (getToken()) {
+      api<User>('/me').then(u => { if (active) setUser(u) }).catch(() => { if (active) clearToken() }).finally(() => { if (active) setLoading(false) })
+    } else { Promise.resolve().then(() => { if (active) setLoading(false) }) }
+    return () => { active = false }
+  }, [])
+  async function logout() {
+    try { await api('/logout', 'POST') } finally { clearToken(); setUser(null); setBoard(null) }
   }
-
-  return (
-      <div className="app">
-        <header className="header">
-          <h2>HSE Project</h2>
-          <span>Совместная работа онлайн</span>
-        </header>
-
-        <main>
-          <h1>Мои доски</h1>
-          <p>Создавайте доски и работайте над проектами вместе.</p>
-
-          <button onClick={createBoard}>
-            + Создать доску
-          </button>
-
-          <div className="boards">
-            {boards.map((board, index) => (
-                <div
-                    className="board"
-                    key={index}
-                    onClick={() => setSelectedBoard(index)}
-                >
-                  {board}
-                </div>
-            ))}
-          </div>
-
-          {selectedBoard !== null && (
-              <div className="workspace">
-                <h2>{boards[selectedBoard]}</h2>
-                <p>Здесь скоро появятся стикеры и фигуры!</p>
-              </div>
-          )}
-        </main>
-      </div>
-  )
+  if (loading) return <p className="loading">Загрузка HSEboard…</p>
+  if (!user) return <Login onLogin={setUser} />
+  return <div className="app"><header className="header"><button className="brand" onClick={() => setBoard(null)}>HSEboard<span>.</span></button><div className="account"><span>{user.email}</span><button onClick={() => { void logout().catch(() => {}) }}>Выйти</button></div></header>
+    {board ? <Board key={board.id} board={board} user={user} back={() => setBoard(null)} /> : <Boards user={user} open={setBoard} />}
+  </div>
 }
-
-export default App
