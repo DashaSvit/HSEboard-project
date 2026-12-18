@@ -1,0 +1,117 @@
+.auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 40px;
+  border-bottom: 1px solid #eef0f5;
+}
+.auth-header-text { color: #66748c; font-size: 13px; }
+.auth-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: radial-gradient(ellipse at center, #f3f6ff 0%, #fff 68%);
+}
+.auth-content { width: min(100%, 400px); }
+.auth-card {
+  display: grid;
+  gap: 17px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e0e5ef;
+  border-radius: 14px;
+  box-shadow: 0 6px 25px #2432490c;
+}
+.auth-card h1 { margin: 0; font-size: 27px; letter-spacing: -.5px; }
+.auth-card p { margin: 0; font-size: 14px; }
+.auth-field { display: grid; gap: 7px; }
+.auth-field label { font-size: 14px; font-weight: 600; }
+.auth-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  color: #233149;
+  border: 1px solid #cdd5e3;
+  border-radius: 7px;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+.auth-field input:focus { outline: none; border-color: #527bff; box-shadow: 0 0 0 3px #527bff25; }
+.auth-field small { color: #66748c; font-size: 12px; }
+.auth-password { position: relative; }
+.auth-password input { padding-right: 90px; }
+.auth-show, .auth-link {
+  color: #234cb8;
+  font-size: 13px;
+  font-weight: 600;
+  border: 0;
+  padding: 5px;
+  background: transparent;
+}
+.auth-show { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); }
+.auth-show:hover:not(:disabled), .auth-link:hover:not(:disabled) { background: transparent; text-decoration: underline; }
+.auth-remember { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.auth-remember input { width: 16px; height: 16px; accent-color: #234cb8; margin: 0; }
+.auth-submit { width: 100%; padding: 13px; border-radius: 24px; transition: background .2s; }
+.auth-switch { text-align: center; font-size: 14px; margin: 20px 0 0; }
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 18px 20px;
+  border-top: 1px solid #eef0f5;
+  color: #66748c;
+  font-size: 13px;
+}
+.auth-footer .auth-link { color: #46536b; }
+.auth-info { flex-basis: 100%; text-align: center; max-width: 620px; margin: 0 auto; line-height: 1.5; }
+@media (max-width: 600px) {
+  .auth-header { padding: 18px 20px; }
+  .auth-header-text { display: none; }
+  .auth-main { padding: 20px 16px; }
+  .auth-card { padding: 23px; }
+  .auth-card h1 { font-size: 24px; }
+  .auth-footer { gap: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-field input, .auth-submit { transition: none; }
+}
+
+/* Ошибки выводятся внутри формы, а не во всплывающих подсказках. */
+.auth-field input[aria-invalid="true"] {
+  border-color: #c52e47;
+  box-shadow: 0 0 0 2px #c52e471a;
+}
+.auth-card .error {
+  color: #a51e39;
+  background: #fff0f2;
+  padding: 10px 12px;
+  border-radius: 7px;
+  line-height: 1.45;
+}
+.auth-attempt-odd input[aria-invalid="true"] { animation: auth-shake-odd .32s ease; }
+.auth-attempt-even input[aria-invalid="true"] { animation: auth-shake-even .32s ease; }
+@keyframes auth-shake-odd {
+  0%, 100% { transform: translateX(0); }
+  25%, 75% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+@keyframes auth-shake-even {
+  0%, 100% { transform: translateX(0); }
+  25%, 75% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-field input[aria-invalid="true"] { animation: none; }
+}
